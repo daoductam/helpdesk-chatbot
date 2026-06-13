@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: help-desk-backend
+  
+  # Database Configuration
+  datasource:
+    # If the database does not exist, allow the driver to create it automatically
+    url: "jdbc:mysql://localhost:3306/helpdesk?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true"
+    username: root
+    password: TaM123456789@
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+
+  ai:
+    openai:
+      api-key: ${OPENROUTER_API_KEY:}
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+      chat:
+        model: ${OPENROUTER_MODEL:openrouter/free}
+
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+# Server Configuration
+server:
+  port: 8081
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client.advisor: DEBUG
